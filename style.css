@@ -1,0 +1,164 @@
+/* Custom Styles for Nvogue Website */
+
+/* Preloader Styles */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background-color: #020817;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#preloader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-brand {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(14, 165, 233, 0.5));
+}
+
+.loader-subtext {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    margin-bottom: 3rem;
+    opacity: 0;
+}
+
+.loader-percent {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: hsl(210 100% 55%);
+    min-width: 60px;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.loader-bar {
+    height: 4px;
+    background: hsl(210 100% 55%);
+    border-radius: 2px;
+    transform-origin: left;
+    transform: scaleX(0);
+    width: 300px;
+}
+
+/* Navbar Scrolled State */
+nav.bg-scrolled {
+    background-color: rgba(2, 8, 23, 0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollbar Hide Utility */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* SVG Animation Styles */
+.network-node {
+    fill: currentColor;
+}
+
+.chart-bar {
+    fill: currentColor;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Memory Match Game Styles */
+.memory-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    transition: transform 0.6s;
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-back {
+    transform: rotateY(0deg);
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.card-front {
+    transform: rotateY(180deg);
+    background: hsl(210 100% 55%);
+}
+
+.memory-card.flipped .card-back {
+    transform: rotateY(-180deg);
+}
+
+.memory-card.flipped .card-front {
+    transform: rotateY(0deg);
+}
+
+.memory-card.matched .card-front {
+    background: hsl(142 76% 36%);
+    border-color: hsl(142 76% 36%);
+}
+
+/* Quiz Styles */
+.quiz-option {
+    transition: all 0.3s ease;
+}
+
+.quiz-option:hover {
+    background: rgba(14, 165, 233, 0.1);
+    border-color: hsl(210 100% 55%) !important;
+    transform: translateX(4px);
+}
+
+.quiz-option:active {
+    transform: scale(0.98);
+}
+
+/* Button Styles */
+.btn-primary {
+    padding: 0.75rem 2rem;
+    background: hsl(210 100% 55%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: hsl(210 100% 45%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+}
