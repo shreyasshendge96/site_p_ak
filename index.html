@@ -988,15 +988,19 @@
 								class="body-sm text-muted-foreground hover:text-foreground transition-colors duration-300">Work</a>
 							<a href="#services"
 								class="body-sm text-muted-foreground hover:text-foreground transition-colors duration-300">Services</a>
-							<a href="#contact"
+							<a href="#contact" id="nav-contact"
 								class="body-sm text-muted-foreground hover:text-foreground transition-colors duration-300">Contact</a>
-							<a href="#contact"
+							<a href="admin-login.html" id="nav-login"
+								class="body-sm text-primary/80 hover:text-primary transition-colors duration-300 font-medium">Admin
+								Login</a>
+							<a href="#contact" id="nav-cta"
 								class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-foreground/20 bg-transparent hover:bg-foreground/5 hover:border-foreground/40 h-9 rounded-md px-3">Start
 								a Conversation</a>
 						</div>
-						<button class="md:hidden p-2 text-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24"
-								height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-								stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu">
+						<button id="mobile-menu-trigger" class="md:hidden p-2 text-foreground"><svg
+								xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round" class="lucide lucide-menu">
 								<line x1="4" x2="20" y1="12" y2="12"></line>
 								<line x1="4" x2="20" y1="6" y2="6"></line>
 								<line x1="4" x2="20" y1="18" y2="18"></line>
@@ -1004,6 +1008,30 @@
 					</div>
 				</div>
 			</nav>
+
+			<!-- Mobile Menu Overlay -->
+			<div id="mobile-menu"
+				class="fixed inset-0 z-[60] bg-background/95 backdrop-blur-lg flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-all duration-300 translate-x-full">
+				<button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-foreground">
+					<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+						stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+						class="lucide lucide-x">
+						<path d="M18 6 6 18" />
+						<path d="m6 6 12 12" />
+					</svg>
+				</button>
+				<a href="#about"
+					class="text-2xl font-semibold hover:text-primary transition-colors mobile-link">About</a>
+				<a href="#work" class="text-2xl font-semibold hover:text-primary transition-colors mobile-link">Work</a>
+				<a href="#services"
+					class="text-2xl font-semibold hover:text-primary transition-colors mobile-link">Services</a>
+				<a href="#contact" id="mobile-contact"
+					class="text-2xl font-semibold hover:text-primary transition-colors mobile-link">Contact</a>
+				<a href="admin-login.html" id="mobile-login"
+					class="text-xl font-medium text-primary hover:text-white transition-colors mobile-link">Admin
+					Login</a>
+				<a href="#contact" id="mobile-cta" class="btn-primary mt-4 mobile-link">Start a Conversation</a>
+			</div>
 			<main>
 				<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
 					<div class="absolute inset-0 z-0" style="opacity: 1;"><video muted autoplay="" loop=""
@@ -1899,7 +1927,7 @@
 									<path d="M7 17 17 7"></path>
 								</svg></a>
 						</div>
-						<div class="relative"><button
+						<div class="relative"><button id="work-prev"
 								class="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 md:w-14 md:h-14 rounded-full bg-background/90 backdrop-blur border border-border hover:bg-muted transition-colors flex items-center justify-center shadow-lg"
 								aria-label="Previous projects"><svg xmlns="http://www.w3.org/2000/svg" width="24"
 									height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1908,27 +1936,35 @@
 									<path d="m15 18-6-6 6-6"></path>
 								</svg></button>
 							<div class="overflow-hidden mx-6 md:mx-8">
-								<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-									style="opacity: 1; transform: none;">
-									<div class="group relative cursor-pointer flex-shrink-0 w-full">
-										<div class="relative overflow-hidden rounded-lg bg-muted aspect-[4/5]"><img
-												src="assets/work-constipation-CmO63J0Z.jpg" alt="Constipation Awareness"
-												class="w-full h-full object-cover" style="transform: none;">
-											<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent flex flex-col justify-end p-6"
-												style="opacity: 0;">
+								<div id="work-container"
+									class="flex flex-nowrap gap-6 overflow-x-auto scrollbar-hide px-4 pb-8"
+									style="scrollbar-width: none; scroll-behavior: smooth;">
+									<!-- Project 1 -->
+									<div class="work-card group relative cursor-pointer flex-shrink-0 w-[260px] md:w-[320px]"
+										data-project-title="Constipation Awareness" data-project-category="Healthcare"
+										data-project-image="assets/work-constipation-CmO63J0Z.jpg"
+										data-project-description="Visual metaphor making an uncomfortable topic instantly relatable">
+										<div class="relative overflow-hidden rounded-lg bg-muted aspect-square">
+											<img src="assets/work-constipation-CmO63J0Z.jpg"
+												alt="Constipation Awareness"
+												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+											<div
+												class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
 												<p class="body-sm text-primary mb-2">Healthcare</p>
 												<h3 class="heading-md text-foreground mb-2">Constipation Awareness</h3>
 												<p class="body-sm text-muted-foreground mb-4">Visual metaphor making an
 													uncomfortable topic instantly relatable</p>
-												<div class="flex items-center text-primary font-medium text-sm">View
-													Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
+												<div
+													class="view-project-btn flex items-center text-primary font-medium text-sm">
+													View Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
 														height="24" viewBox="0 0 24 24" fill="none"
 														stroke="currentColor" stroke-width="2" stroke-linecap="round"
 														stroke-linejoin="round"
 														class="lucide lucide-arrow-up-right ml-2 w-4 h-4">
 														<path d="M7 7h10v10"></path>
 														<path d="M7 17 17 7"></path>
-													</svg></div>
+													</svg>
+												</div>
 											</div>
 										</div>
 										<div class="mt-4 md:hidden">
@@ -1936,25 +1972,32 @@
 											<h3 class="heading-md text-foreground">Constipation Awareness</h3>
 										</div>
 									</div>
-									<div class="group relative cursor-pointer flex-shrink-0 w-full">
-										<div class="relative overflow-hidden rounded-lg bg-muted aspect-[4/5]"><img
-												src="assets/work-mortality-0UKUuqJo.jpg" alt="23% Mortality Data"
-												class="w-full h-full object-cover" style="transform: none;">
-											<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent flex flex-col justify-end p-6"
-												style="opacity: 0;">
+
+									<!-- Project 2 -->
+									<div class="work-card group relative cursor-pointer flex-shrink-0 w-[260px] md:w-[320px]"
+										data-project-title="23% Mortality Data" data-project-category="Healthcare"
+										data-project-image="assets/work-mortality-0UKUuqJo.jpg"
+										data-project-description="Transforming clinical statistics into impactful visual narratives">
+										<div class="relative overflow-hidden rounded-lg bg-muted aspect-square">
+											<img src="assets/work-mortality-0UKUuqJo.jpg" alt="23% Mortality Data"
+												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+											<div
+												class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
 												<p class="body-sm text-primary mb-2">Healthcare</p>
 												<h3 class="heading-md text-foreground mb-2">23% Mortality Data</h3>
 												<p class="body-sm text-muted-foreground mb-4">Transforming clinical
 													statistics into impactful visual narratives</p>
-												<div class="flex items-center text-primary font-medium text-sm">View
-													Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
+												<div
+													class="view-project-btn flex items-center text-primary font-medium text-sm">
+													View Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
 														height="24" viewBox="0 0 24 24" fill="none"
 														stroke="currentColor" stroke-width="2" stroke-linecap="round"
 														stroke-linejoin="round"
 														class="lucide lucide-arrow-up-right ml-2 w-4 h-4">
 														<path d="M7 7h10v10"></path>
 														<path d="M7 17 17 7"></path>
-													</svg></div>
+													</svg>
+												</div>
 											</div>
 										</div>
 										<div class="mt-4 md:hidden">
@@ -1962,25 +2005,32 @@
 											<h3 class="heading-md text-foreground">23% Mortality Data</h3>
 										</div>
 									</div>
-									<div class="group relative cursor-pointer flex-shrink-0 w-full">
-										<div class="relative overflow-hidden rounded-lg bg-muted aspect-[4/5]"><img
-												src="assets/work-t2dm-Di-khM6X.png" alt="T2DM Life Expectancy"
-												class="w-full h-full object-cover" style="transform: none;">
-											<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent flex flex-col justify-end p-6"
-												style="opacity: 0;">
+
+									<!-- Project 3 -->
+									<div class="work-card group relative cursor-pointer flex-shrink-0 w-[260px] md:w-[320px]"
+										data-project-title="T2DM Life Expectancy" data-project-category="Healthcare"
+										data-project-image="assets/work-t2dm-Di-khM6X.png"
+										data-project-description="Sugar cubes as a metaphor for diabetes progression">
+										<div class="relative overflow-hidden rounded-lg bg-muted aspect-square">
+											<img src="assets/work-t2dm-Di-khM6X.png" alt="T2DM Life Expectancy"
+												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+											<div
+												class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
 												<p class="body-sm text-primary mb-2">Healthcare</p>
 												<h3 class="heading-md text-foreground mb-2">T2DM Life Expectancy</h3>
 												<p class="body-sm text-muted-foreground mb-4">Sugar cubes as a metaphor
 													for diabetes progression</p>
-												<div class="flex items-center text-primary font-medium text-sm">View
-													Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
+												<div
+													class="view-project-btn flex items-center text-primary font-medium text-sm">
+													View Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
 														height="24" viewBox="0 0 24 24" fill="none"
 														stroke="currentColor" stroke-width="2" stroke-linecap="round"
 														stroke-linejoin="round"
 														class="lucide lucide-arrow-up-right ml-2 w-4 h-4">
 														<path d="M7 7h10v10"></path>
 														<path d="M7 17 17 7"></path>
-													</svg></div>
+													</svg>
+												</div>
 											</div>
 										</div>
 										<div class="mt-4 md:hidden">
@@ -1988,8 +2038,107 @@
 											<h3 class="heading-md text-foreground">T2DM Life Expectancy</h3>
 										</div>
 									</div>
+
+									<!-- Project 4: Motherhood Journey -->
+									<div class="work-card group relative cursor-pointer flex-shrink-0 w-[260px] md:w-[320px]"
+										data-project-title="Motherhood Journey" data-project-category="Gynecology"
+										data-project-image="assets/work-gynec-2.png"
+										data-project-description="The beautiful culmination of birth and new beginnings. A visual storytelling piece for maternal health.">
+										<div class="relative overflow-hidden rounded-lg bg-muted aspect-square">
+											<img src="assets/work-gynec-2.png" alt="Motherhood Journey"
+												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+											<div
+												class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+												<p class="body-sm text-primary mb-2">Gynecology</p>
+												<h3 class="heading-md text-foreground mb-2">Motherhood Journey</h3>
+												<p class="body-sm text-muted-foreground mb-4">The beautiful culmination
+													of birth and new beginnings</p>
+												<div
+													class="view-project-btn flex items-center text-primary font-medium text-sm">
+													View Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
+														height="24" viewBox="0 0 24 24" fill="none"
+														stroke="currentColor" stroke-width="2" stroke-linecap="round"
+														stroke-linejoin="round"
+														class="lucide lucide-arrow-up-right ml-2 w-4 h-4">
+														<path d="M7 7h10v10"></path>
+														<path d="M7 17 17 7"></path>
+													</svg>
+												</div>
+											</div>
+										</div>
+										<div class="mt-4 md:hidden">
+											<p class="body-sm text-primary">Gynecology</p>
+											<h3 class="heading-md text-foreground">Motherhood Journey</h3>
+										</div>
+									</div>
+
+									<!-- Project 5: Diarrhoea Management -->
+									<div class="work-card group relative cursor-pointer flex-shrink-0 w-[260px] md:w-[320px]"
+										data-project-title="Diarrhoea Management" data-project-category="Pediatrics"
+										data-project-image="assets/work-diarrhoea.png"
+										data-project-description="Simplifying complex treatment protocols into digestible visual guides for healthcare providers.">
+										<div class="relative overflow-hidden rounded-lg bg-muted aspect-square">
+											<img src="assets/work-diarrhoea.png" alt="Diarrhoea Management"
+												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+											<div
+												class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+												<p class="body-sm text-primary mb-2">Pediatrics</p>
+												<h3 class="heading-md text-foreground mb-2">Diarrhoea Management</h3>
+												<p class="body-sm text-muted-foreground mb-4">Simplifying complex
+													treatment protocols</p>
+												<div
+													class="view-project-btn flex items-center text-primary font-medium text-sm">
+													View Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
+														height="24" viewBox="0 0 24 24" fill="none"
+														stroke="currentColor" stroke-width="2" stroke-linecap="round"
+														stroke-linejoin="round"
+														class="lucide lucide-arrow-up-right ml-2 w-4 h-4">
+														<path d="M7 7h10v10"></path>
+														<path d="M7 17 17 7"></path>
+													</svg>
+												</div>
+											</div>
+										</div>
+										<div class="mt-4 md:hidden">
+											<p class="body-sm text-primary">Pediatrics</p>
+											<h3 class="heading-md text-foreground">Diarrhoea Management</h3>
+										</div>
+									</div>
+
+									<!-- Project 6: Minoxidil Haircare -->
+									<div class="work-card group relative cursor-pointer flex-shrink-0 w-[260px] md:w-[320px]"
+										data-project-title="Minoxidil Innovation" data-project-category="Dermatology"
+										data-project-image="assets/work-minoxidil.png"
+										data-project-description="Scientific precision meets lifestyle aesthetics in this dermatology campaign.">
+										<div class="relative overflow-hidden rounded-lg bg-muted aspect-square">
+											<img src="assets/work-minoxidil.png" alt="Minoxidil Innovation"
+												class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+											<div
+												class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+												<p class="body-sm text-primary mb-2">Dermatology</p>
+												<h3 class="heading-md text-foreground mb-2">Minoxidil Innovation</h3>
+												<p class="body-sm text-muted-foreground mb-4">Scientific precision meets
+													lifestyle aesthetics</p>
+												<div
+													class="view-project-btn flex items-center text-primary font-medium text-sm">
+													View Project <svg xmlns="http://www.w3.org/2000/svg" width="24"
+														height="24" viewBox="0 0 24 24" fill="none"
+														stroke="currentColor" stroke-width="2" stroke-linecap="round"
+														stroke-linejoin="round"
+														class="lucide lucide-arrow-up-right ml-2 w-4 h-4">
+														<path d="M7 7h10v10"></path>
+														<path d="M7 17 17 7"></path>
+													</svg>
+												</div>
+											</div>
+										</div>
+										<div class="mt-4 md:hidden">
+											<p class="body-sm text-primary">Dermatology</p>
+											<h3 class="heading-md text-foreground">Minoxidil Innovation</h3>
+										</div>
+									</div>
 								</div>
-							</div><button
+							</div><button id="work-next"
 								class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 md:w-14 md:h-14 rounded-full bg-background/90 backdrop-blur border border-border hover:bg-muted transition-colors flex items-center justify-center shadow-lg"
 								aria-label="Next projects"><svg xmlns="http://www.w3.org/2000/svg" width="24"
 									height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2002,11 +2151,7 @@
 								class="w-2 h-2 rounded-full transition-all duration-300 w-8 bg-primary"
 								aria-label="Go to page 1"></button><button
 								class="w-2 h-2 rounded-full transition-all duration-300 bg-muted-foreground/30 hover:bg-muted-foreground/50"
-								aria-label="Go to page 2"></button><button
-								class="w-2 h-2 rounded-full transition-all duration-300 bg-muted-foreground/30 hover:bg-muted-foreground/50"
-								aria-label="Go to page 3"></button><button
-								class="w-2 h-2 rounded-full transition-all duration-300 bg-muted-foreground/30 hover:bg-muted-foreground/50"
-								aria-label="Go to page 4"></button></div>
+								aria-label="Go to page 2"></button></div>
 					</div>
 				</section>
 				<section id="video-work" class="section-padding bg-card/50">
@@ -2533,7 +2678,7 @@
 							</div>
 							<div style="opacity: 1; transform: none;">
 								<div class="bg-card/50 backdrop-blur-sm border border-border/50 rounded-2xl p-6 md:p-8">
-									<form class="space-y-5">
+									<form id="contact-form" class="space-y-5">
 										<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 											<div class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24"
 													height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -2944,6 +3089,51 @@
 			});
 		});
 	</script>
+	<footer class="py-6 border-t border-border bg-background/50">
+		<div class="container-wide flex flex-col md:flex-row justify-between items-center gap-4">
+			<p class="body-sm text-muted-foreground">© 2026 Nvogue. All rights reserved.</p>
+			<a href="admin-login.html"
+				class="body-sm text-primary/60 hover:text-primary transition-colors flex items-center gap-2">
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+					stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+					class="lucide lucide-lock">
+					<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+					<path d="M7 11V7a5 5 0 0 1 10 0v4" />
+				</svg>
+				Admin Login
+			</a>
+		</div>
+	</footer>
+
+	<!-- Project Modal -->
+	<div id="project-modal"
+		class="fixed inset-0 z-[10000] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+		<div class="modal-overlay absolute inset-0 bg-[#020817]/95 backdrop-blur-sm"></div>
+
+		<button id="close-modal"
+			class="absolute top-6 right-6 z-[10001] p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+				stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+				class="lucide lucide-x w-6 h-6">
+				<path d="M18 6 6 18" />
+				<path d="m6 6 12 12" />
+			</svg>
+		</button>
+
+		<div
+			class="modal-content relative w-full max-w-2xl max-h-[95vh] overflow-y-auto flex flex-col items-center p-4 md:p-8 transform scale-95 transition-all duration-300 text-center">
+			<div class="modal-image-container">
+				<img id="modal-project-image" src="" alt="" class="w-full h-full object-cover">
+			</div>
+
+			<div class="modal-info max-w-lg">
+				<p id="modal-project-category"
+					class="text-primary text-[10px] md:text-xs tracking-[0.2em] uppercase font-bold mb-2"></p>
+				<h2 id="modal-project-title" class="text-white text-xl md:text-2xl font-bold mb-2"></h2>
+				<p id="modal-project-description" class="text-white/60 text-sm md:text-base leading-relaxed"></p>
+			</div>
+		</div>
+	</div>
 </body>
 
 </html>

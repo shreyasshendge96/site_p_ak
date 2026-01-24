@@ -52,13 +52,178 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Initialize Controllers
     initNavigation('greetings-container', 'greetings-prev', 'greetings-next');
     initNavigation('gimmick-container', 'gimmick-prev', 'gimmick-next');
+    initNavigation('work-container', 'work-prev', 'work-next');
     initNetworkAnimation();
     initBarsAnimation();
 
     // 6. Initialize Games
     initMemoryGame();
     initHealthQuiz();
+
+    // 7. Initialize Project Modal
+    initProjectModal();
+
+    // 8. Initialize Mobile Menu
+    initMobileMenu();
+
+    // 9. Initialize Contact Form
+    initContactForm();
+
+    // 10. Check Admin State
+    checkAdminState();
 });
+
+async function checkAdminState() {
+    try {
+        const response = await fetch('/api/admin/check-auth');
+        if (response.ok) {
+            // Admin is logged in, update UI
+            const navContact = document.getElementById('nav-contact');
+            const navLogin = document.getElementById('nav-login');
+            const navCta = document.getElementById('nav-cta');
+
+            const mobileContact = document.getElementById('mobile-contact');
+            const mobileLogin = document.getElementById('mobile-login');
+            const mobileCta = document.getElementById('mobile-cta');
+
+            // 1. Hide Contact Links
+            if (navContact) navContact.style.display = 'none';
+            if (mobileContact) mobileContact.style.display = 'none';
+
+            // 2. Change Admin Login to Download
+            const setDownload = (el) => {
+                if (!el) return;
+                el.innerText = 'Download Enquiries';
+                el.href = '/api/admin/enquiries/download';
+                el.classList.remove('text-primary/80');
+                el.classList.add('text-primary', 'font-bold');
+            };
+            setDownload(navLogin);
+            setDownload(mobileLogin);
+
+            // 3. Change CTA to Logout
+            const setLogout = (el) => {
+                if (!el) return;
+                el.innerText = 'Logout';
+                el.href = '#';
+                el.classList.remove('btn-primary');
+                el.classList.add('btn-logout', 'border', 'border-white/20', 'hover:bg-white/10', 'transition-colors', 'rounded-md', 'px-4', 'py-1');
+                el.onclick = (e) => {
+                    e.preventDefault();
+                    logoutAdmin();
+                };
+            };
+            setLogout(navCta);
+            setLogout(mobileCta);
+        }
+    } catch (err) {
+        console.error('Auth check failed:', err);
+    }
+}
+
+async function logoutAdmin() {
+    await fetch('/api/logout', { method: 'POST' });
+    window.location.reload();
+}
+
+function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+
+        // Disable button and show loading
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg> Sending...`;
+
+        // Send to Backend
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        fetch('/api/enquiries', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    // Show Success Notification
+                    const successMsg = document.createElement('div');
+                    successMsg.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 z-[1000] bg-primary text-white px-6 py-3 rounded-full shadow-glow flex items-center gap-3 opacity-0 translate-y-4';
+                    successMsg.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span class="font-medium text-sm md:text-base">Message sent successfully! We'll be in touch soon.</span>
+                `;
+                    document.body.appendChild(successMsg);
+
+                    // Animate it in
+                    gsap.to(successMsg, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+
+                    // Clear form
+                    form.reset();
+
+                    // Animate it out after 3.5s
+                    gsap.to(successMsg, {
+                        opacity: 0,
+                        y: 10,
+                        delay: 3.5,
+                        duration: 0.4,
+                        onComplete: () => successMsg.remove()
+                    });
+                } else {
+                    alert('Failed to send message. Please try again.');
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                alert('An error occurred. Please try again later.');
+            })
+            .finally(() => {
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            });
+    });
+}
+
+function initMobileMenu() {
+    console.log('Initializing Mobile Menu');
+    const trigger = document.getElementById('mobile-menu-trigger');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const menu = document.getElementById('mobile-menu');
+    const links = document.querySelectorAll('.mobile-link');
+
+    if (!trigger || !menu) return;
+
+    const toggleMenu = () => {
+        const isActive = menu.classList.toggle('active');
+        document.body.style.overflow = isActive ? 'hidden' : '';
+    };
+
+    trigger.addEventListener('click', toggleMenu);
+    if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
+}
 
 function initNavigation(containerId, prevId, nextId) {
     const container = document.getElementById(containerId);
@@ -353,32 +518,32 @@ function initPreloader() {
 
     // 1. Reveal NVOGUE with stagger
     tl.from(chars, {
-        y: 120,
+        y: 40,
         opacity: 0,
-        stagger: 0.08,
-        duration: 1.5,
+        stagger: 0.02,
+        duration: 0.4,
         ease: "power4.out"
     });
 
     // 2. Reveal Subtext
     tl.to(loaderSubtext, {
         opacity: 1,
-        y: -10,
-        duration: 1,
+        y: 0,
+        duration: 0.3,
         ease: "power2.out"
-    }, "-=0.8");
+    }, "-=0.2");
 
     // 3. Animate Progress Bar and Counter
     tl.to(counter, {
         val: 100,
-        duration: 3,
+        duration: 0.4,
         ease: "none",
         onUpdate: () => {
             const val = Math.floor(counter.val);
             percentText.innerText = `${val}%`;
             gsap.set(loaderBar, { scaleX: counter.val / 100 });
         }
-    }, "-=0.5");
+    }, "-=0.1");
 
     // 4. Out Animation
     tl.to(preloader, {
@@ -489,3 +654,66 @@ function startHealthQuiz() {
     };
     render();
 }
+
+function initProjectModal() {
+    console.log('Initializing Project Modal');
+    const modal = document.getElementById('project-modal');
+    const closeBtn = document.getElementById('close-modal');
+    const modalImage = document.getElementById('modal-project-image');
+    const modalTitle = document.getElementById('modal-project-title');
+    const modalCategory = document.getElementById('modal-project-category');
+    const modalDescription = document.getElementById('modal-project-description');
+
+    if (!modal) {
+        console.error('Modal element not found');
+        return;
+    }
+
+    // Delegation to handle all present and future work cards
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.work-card');
+        if (card) {
+            console.log('Project card clicked:', card.getAttribute('data-project-title'));
+            const title = card.getAttribute('data-project-title');
+            const category = card.getAttribute('data-project-category');
+            const image = card.getAttribute('data-project-image');
+            const description = card.getAttribute('data-project-description');
+
+            modalTitle.textContent = title;
+            modalCategory.textContent = category;
+            modalImage.src = image;
+            modalImage.alt = title;
+            modalDescription.textContent = description;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    });
+
+    const closeModalFunc = () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    };
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModalFunc);
+
+    // Close on click outside
+    const overlay = modal.querySelector('.modal-overlay');
+    if (overlay) overlay.addEventListener('click', closeModalFunc);
+
+    // Escape key to close
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModalFunc();
+        }
+    });
+}
+
+// Global helper for modal links
+window.closeModal = function () {
+    const modal = document.getElementById('project-modal');
+    if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+};

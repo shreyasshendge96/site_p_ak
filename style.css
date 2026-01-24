@@ -162,3 +162,122 @@ html {
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
 }
+
+/* Mobile Menu Base Styles */
+#mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(100%);
+    visibility: hidden;
+}
+
+#mobile-menu.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/* Project Modal Styles */
+#project-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 12000;
+}
+
+#project-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#project-modal.active .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-content {
+    background: transparent;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    width: 95vw;
+    height: 95vh;
+    justify-content: center;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 0;
+}
+
+.modal-details::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-details::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.modal-details::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.modal-image-container {
+    width: 100%;
+    max-width: 600px;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+#modal-project-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Work Card Refinements */
+.work-card img {
+    will-change: transform;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.view-project-btn {
+    transition: all 0.3s ease;
+}
+
+.work-card:hover .view-project-btn {
+    transform: translateX(5px);
+}
+
+/* Responsive Modal Adjustments */
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 1rem;
+        height: auto;
+        justify-content: flex-start;
+        padding-top: 4rem;
+        flex-direction: column;
+        width: 95% !important;
+    }
+
+    .modal-image-container {
+        height: 50vh;
+        margin-bottom: 1.5rem;
+    }
+
+    #modal-project-image {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+    }
+}
